@@ -1,0 +1,7 @@
+node_modules/
+dist/
+shots/
+.chrome-tmp/
+.backup/
+.DS_Store
+*.log
