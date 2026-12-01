@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
+import { BELLAS_ARTES_ATTRIBUTION } from "./bellas-artes.js";
 
 const WHITE = new THREE.Color(1, 1, 1);
 
@@ -165,7 +166,15 @@ export function buildExportRoot(scene) {
   root.userData = {
     title: "Palacio de Bellas Artes — Pocket City",
     units: "meters",
-    source: "OpenStreetMap contributors (ODbL) + procedural architecture",
+    source: "OpenStreetMap contributors (ODbL) + photogrammetry + procedural architecture",
+    attribution: {
+      palacio: BELLAS_ARTES_ATTRIBUTION,
+      openStreetMap: {
+        credit: "© OpenStreetMap contributors",
+        license: "ODbL 1.0",
+        url: "https://www.openstreetmap.org/copyright",
+      },
+    },
   };
 
   for (const child of scene.children) {

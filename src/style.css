@@ -74,10 +74,34 @@ body {
 .coordinate,
 .scale,
 .credits,
-.landmark-label {
+.landmark-label,
+.loading {
   position: absolute;
   z-index: 3;
   pointer-events: none;
+}
+
+.loading {
+  z-index: 4;
+  bottom: clamp(120px, 16vh, 180px);
+  left: 50%;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  background: rgba(247, 242, 230, 0.84);
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  backdrop-filter: blur(4px);
+  transform: translateX(-50%);
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.loading.is-hidden {
+  opacity: 0;
+  visibility: hidden;
 }
 
 .masthead {
@@ -395,6 +419,18 @@ h1 {
   margin-left: auto;
 }
 
+.credit-model {
+  white-space: nowrap;
+}
+
+.credits a {
+  pointer-events: auto;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
 @media (max-width: 720px) {
   .page::after {
     position: absolute;
@@ -518,6 +554,14 @@ h1 {
 
   .credits span:last-child {
     margin: 2px 0 0;
+  }
+
+  .credit-model {
+    white-space: normal;
+  }
+
+  .loading {
+    bottom: 210px;
   }
 
   .landmark-label {

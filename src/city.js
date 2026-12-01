@@ -11,6 +11,7 @@ import {
 import {
   buildBellasArtes, buildChurch, buildPostal, buildTorreLatino,
 } from "./landmarks.js";
+import { addBellasArtes } from "./bellas-artes.js";
 
 const DATA = city;
 const BASE_HALF = DATA.meta.radius;
@@ -741,7 +742,7 @@ function addBench(scene, batches, segments) {
 
 }
 
-export function buildCity(scene, renderer) {
+export function buildCity(scene, renderer, options = {}) {
   const materials = createMaterials(renderer);
   const batches = buildBatchSet(materials);
   const roadSegments = compileSegments();
@@ -752,9 +753,13 @@ export function buildCity(scene, renderer) {
   addRoads(scene, materials, batches, roadSegments);
 
   const built = [];
+  let bellas = null;
   for (const building of DATA.buildings) {
     if (building.landmark === "bellas-artes") {
-      buildBellasArtes(building, ctx);
+      if (options.bellasAsset) {
+        bellas = addBellasArtes(scene, options.bellasAsset, building, materials);
+      }
+      if (!bellas) buildBellasArtes(building, ctx);
     } else if (building.landmark === "torre-latino") {
       buildTorreLatino(building, ctx);
     } else if (building.landmark === "postal") {
@@ -787,7 +792,7 @@ export function buildCity(scene, renderer) {
     }
   }
 
-  return { materials, batches, buildings: built, roadSegments, instanceMeshes: meshes };
+  return { materials, batches, buildings: built, roadSegments, instanceMeshes: meshes, bellas };
 }
 
 export { DATA, BASE_HALF, BASE_SIZE };

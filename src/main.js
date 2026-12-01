@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { buildCity, DATA } from "./city.js";
+import { loadBellasArtes } from "./bellas-artes.js";
 import { buildCityGlb, downloadCityGlb } from "./export.js";
 import "./style.css";
 
@@ -10,6 +11,7 @@ const resetButton = document.querySelector("#reset-view");
 const exportButton = document.querySelector("#export-model");
 const exportLabel = exportButton?.querySelector("span");
 const compassNeedle = document.querySelector("#compass-needle");
+const loadingElement = document.querySelector("#loading");
 
 document.querySelector("#coordinate-lat").textContent =
   `${DATA.meta.latitude.toFixed(5)}° N`;
@@ -60,7 +62,9 @@ controls.rotateSpeed = 0.55;
 controls.zoomSpeed = 0.7;
 controls.update();
 
-const city = buildCity(scene, renderer);
+const bellasAsset = await loadBellasArtes();
+const city = buildCity(scene, renderer, { bellasAsset });
+loadingElement?.classList.add("is-hidden");
 scene.environment = city.materials.envTexture;
 scene.environmentIntensity = 0.22;
 
@@ -89,10 +93,16 @@ const bounce = new THREE.DirectionalLight("#e7c7a1", 0.18);
 bounce.position.set(180, 70, 360);
 scene.add(bounce);
 
+const palaceFill = new THREE.DirectionalLight("#ffe7cc", 0.55);
+palaceFill.position.set(-320, 140, -80);
+palaceFill.castShadow = false;
+scene.add(palaceFill);
+
+const modelLabel = city.bellas?.label;
 const labelAnchor = new THREE.Vector3(
-  DATA.meta.label?.x ?? 0,
-  (DATA.meta.label?.height ?? 0) + 24,
-  DATA.meta.label?.z ?? 0,
+  modelLabel?.x ?? DATA.meta.label?.x ?? 0,
+  modelLabel?.y ?? (DATA.meta.label?.height ?? 0) + 24,
+  modelLabel?.z ?? DATA.meta.label?.z ?? 0,
 );
 let resetAnimation = null;
 
@@ -193,5 +203,6 @@ window.__pocketCity = {
   renderer,
   materials: city.materials,
   batches: city.batches,
+  bellas: city.bellas,
   exportGlb: () => buildCityGlb(scene),
 };
