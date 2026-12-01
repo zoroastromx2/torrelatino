@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ded7c8" />
+    <meta
+      name="description"
+      content="A pocket-city model of the Palacio de Bellas Artes and Alameda Central in Ciudad de México."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231d2c26'/%3E%3Cpath d='M18 45V27h8v18zm10 0V20h8v25zm10 0V31h8v14z' fill='%23f4efe3'/%3E%3C/svg%3E"
+    />
+    <title>Bellas Artes — Pocket City</title>
+    <script type="module" crossorigin src="./assets/index-CYQrGU8a.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-hHmGoE5n.css">
+  </head>
+  <body>
+    <main class="page">
+      <canvas id="scene" aria-label="Interactive 3D model of the Palacio de Bellas Artes and Alameda Central"></canvas>
+
+      <div class="grain" aria-hidden="true"></div>
+
+      <header class="masthead">
+        <p class="kicker">Pocket City <span>No. 02</span></p>
+        <h1>Bellas<br />Artes</h1>
+        <div class="title-rule"></div>
+        <p class="place">Centro Histórico · Ciudad de México</p>
+        <p class="institution">
+          Alameda Central<br />Torre Latinoamericana
+        </p>
+      </header>
+
+      <p class="hint">Drag to orbit <span>·</span> Scroll to zoom</p>
+
+      <div id="loading" class="loading" role="status" aria-live="polite">
+        Cargando Palacio de Bellas Artes…
+      </div>
+
+      <div id="landmark-label" class="landmark-label" aria-hidden="true">
+        <span class="label-name">Palacio de Bellas Artes</span>
+        <span class="label-detail">Art Nouveau · 1934</span>
+      </div>
+
+      <div class="compass" role="img" aria-label="North arrow">
+        <svg viewBox="0 0 44 44">
+          <circle cx="22" cy="22" r="20.5" />
+          <g id="compass-needle">
+            <path d="M22 8 26.2 22 22 36 17.8 22Z" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="coordinate">
+        <span id="coordinate-lat">19.43424° N</span>
+        <span id="coordinate-lon">99.14086° W</span>
+      </div>
+
+      <div class="scale">
+        <span class="scale-caption">200 m radius</span>
+        <div class="scale-line"><i></i></div>
+        <span class="scale-label">100 m</span>
+      </div>
+
+      <a
+        id="export-light"
+        class="reset export-light"
+        href="./bellas-artes-pocket-city-draco.glb"
+        download="bellas-artes-pocket-city-draco.glb"
+        aria-label="Download the light Draco-compressed GLB (5.7 MB)"
+        title="GLB ligero comprimido con Draco (5.7 MB)"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3.5v11" />
+          <path d="m7.5 10 4.5 4.5L16.5 10" />
+          <path d="M4 19.5h16" />
+        </svg>
+        <span>Light GLB</span>
+      </a>
+
+      <button id="export-model" class="reset export" type="button" aria-label="Download the full city as a GLB model">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3.5v11" />
+          <path d="m7.5 10 4.5 4.5L16.5 10" />
+          <path d="M4 19.5h16" />
+        </svg>
+        <span>Export GLB</span>
+      </button>
+
+      <button id="reset-view" class="reset" type="button" aria-label="Reset view">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4.7 9.2A8 8 0 1 1 4 14.6" />
+          <path d="M4.3 4.8v4.8h4.8" />
+        </svg>
+        <span>Reset view</span>
+      </button>
+
+      <footer class="credits">
+        <span>Buildings, streets and parks © OpenStreetMap contributors (ODbL)</span>
+        <span>Data extract 22 Nov 2026</span>
+        <span>Stylized model, not a survey</span>
+        <span class="credit-model">
+          Palacio 3D:
+          <a href="https://sketchfab.com/miguelbandera" target="_blank" rel="noreferrer noopener">Miguel Bandera</a>
+          ·
+          <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noreferrer noopener">CC BY-NC-SA 4.0</a>
+        </span>
+      </footer>
+    </main>
+
+  </body>
+</html>
